@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { type, prompt, language } = await req.json();
+    const { type, prompt, language, fileContent, fileName } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     
     if (!LOVABLE_API_KEY) {
@@ -20,11 +20,15 @@ serve(async (req) => {
     }
 
     let systemPrompt = '';
+    let userPrompt = prompt;
     
     if (type === 'text') {
       systemPrompt = 'You are a creative content writer. Generate engaging, well-structured content based on the user\'s request.';
     } else if (type === 'code') {
       systemPrompt = `You are an expert programmer. Generate clean, well-documented ${language || 'code'} based on the user's request. Include comments and follow best practices.`;
+    } else if (type === 'document') {
+      systemPrompt = 'You are an expert document processor. Analyze, summarize, or transform documents based on user instructions.';
+      userPrompt = `File: ${fileName}\n\nContent:\n${fileContent}\n\nInstructions: ${prompt}`;
     }
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
@@ -37,7 +41,7 @@ serve(async (req) => {
         model: 'google/gemini-2.5-flash',
         messages: [
           { role: 'system', content: systemPrompt },
-          { role: 'user', content: prompt }
+          { role: 'user', content: userPrompt }
         ],
         stream: true,
       }),

@@ -36,17 +36,65 @@ const Index = () => {
 
         setContent(data.imageUrl);
       } else if (mode === 'document' && file) {
-        toast({
-          title: "Processing document...",
-          description: "This feature will parse your document"
-        });
+        const fileContent = await file.text();
         
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const text = e.target?.result as string;
-          setContent(`Document content:\n\n${text.substring(0, 1000)}...`);
-        };
-        reader.readAsText(file);
+        if (selectedLanguage) {
+          setLanguage(selectedLanguage);
+        }
+
+        const response = await fetch(
+          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-content`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            },
+            body: JSON.stringify({
+              type: mode,
+              prompt,
+              fileContent,
+              fileName: file.name
+            }),
+          }
+        );
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Generation failed');
+        }
+
+        const reader = response.body?.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let accumulatedContent = "";
+
+        while (reader) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || "";
+
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const data = line.slice(6);
+              if (data === '[DONE]') break;
+
+              try {
+                const parsed = JSON.parse(data);
+                const delta = parsed.choices?.[0]?.delta?.content;
+                if (delta) {
+                  accumulatedContent += delta;
+                  setContent(accumulatedContent);
+                }
+              } catch (e) {
+                console.error('Parse error:', e);
+              }
+            }
+          }
+        }
       } else {
         if (selectedLanguage) {
           setLanguage(selectedLanguage);
