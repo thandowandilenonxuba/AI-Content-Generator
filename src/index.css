@@ -8,44 +8,44 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 40 30% 94%;
+    --foreground: 0 0% 10%;
 
-    --card: 240 5% 6%;
-    --card-foreground: 0 0% 98%;
+    --card: 40 40% 98%;
+    --card-foreground: 0 0% 10%;
 
-    --popover: 240 5% 8%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 40 40% 98%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 263 70% 50%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 40 30% 94%;
     
-    --primary-glow: 263 90% 65%;
+    --primary-glow: 0 0% 30%;
 
-    --secondary: 240 5% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 40 20% 88%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 240 5% 15%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 40 20% 88%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 210 100% 50%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 35 80% 70%;
+    --accent-foreground: 0 0% 10%;
 
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 40 30% 94%;
 
-    --border: 240 5% 20%;
-    --input: 240 5% 15%;
-    --ring: 263 70% 50%;
+    --border: 40 15% 85%;
+    --input: 40 20% 92%;
+    --ring: 0 0% 10%;
 
     --radius: 0.75rem;
     
-    --gradient-primary: linear-gradient(135deg, hsl(263 70% 50%), hsl(210 100% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(263 90% 65%), hsl(210 100% 60%));
-    --gradient-subtle: linear-gradient(180deg, hsl(240 5% 8%), hsl(240 5% 6%));
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 10%), hsl(0 0% 30%));
+    --gradient-accent: linear-gradient(135deg, hsl(40 30% 94%), hsl(40 40% 98%));
+    --gradient-subtle: linear-gradient(180deg, hsl(40 35% 96%), hsl(40 30% 94%));
     
-    --shadow-glow: 0 0 40px hsl(263 90% 65% / 0.3);
-    --shadow-elevated: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(0 0% 0% / 0.1);
+    --shadow-elevated: 0 10px 30px -10px hsl(0 0% 0% / 0.15);
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }

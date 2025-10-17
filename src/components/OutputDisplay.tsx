@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Download, Save, Edit2, Check } from "lucide-react";
+import { Copy, Download, Save, Edit2, Check, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -11,9 +11,10 @@ interface OutputDisplayProps {
   language?: string;
   isLoading?: boolean;
   onEdit?: () => void;
+  onClear?: () => void;
 }
 
-const OutputDisplay = ({ content, type, language = 'javascript', isLoading, onEdit }: OutputDisplayProps) => {
+const OutputDisplay = ({ content, type, language = 'javascript', isLoading, onEdit, onClear }: OutputDisplayProps) => {
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
@@ -64,6 +65,17 @@ const OutputDisplay = ({ content, type, language = 'javascript', isLoading, onEd
   return (
     <div className="space-y-4">
       <div className="flex justify-end gap-2">
+        {onClear && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onClear}
+            className="gap-2"
+          >
+            <RefreshCw className="w-4 h-4" />
+            Clear
+          </Button>
+        )}
         <Button
           variant="secondary"
           size="sm"

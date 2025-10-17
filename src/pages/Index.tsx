@@ -181,8 +181,8 @@ const Index = () => {
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="text-center space-y-4">
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                AI Content Generator
+              <h1 className="text-5xl font-bold text-foreground">
+                TriGen
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                 Generate text, code, and images with advanced AI. Upload documents for intelligent processing.
@@ -207,6 +207,7 @@ const Index = () => {
                   language={language}
                   isLoading={isLoading}
                   onEdit={() => toast({ title: "Edit mode activated" })}
+                  onClear={() => setContent('')}
                 />
               </div>
             </div>

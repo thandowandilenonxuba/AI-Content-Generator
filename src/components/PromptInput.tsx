@@ -86,7 +86,7 @@ const PromptInput = ({ mode, onGenerate, isLoading }: PromptInputProps) => {
             mode === 'text' ? "Describe what you want to generate..." :
             mode === 'code' ? "Describe the code you want to generate..." :
             mode === 'image' ? "Describe the image you want to generate..." :
-            "Add instructions for processing the document..."
+            "Add instructions for processing the document (e.g., 'Convert to PDF', 'Summarize', 'Translate to Spanish')..."
           }
           className="min-h-[120px] bg-secondary border-border resize-none"
           onKeyDown={(e) => {
