@@ -40,6 +40,19 @@ const OutputDisplay = ({ content, type, language = 'javascript', isLoading, onEd
   };
 
   const handleSave = () => {
+    const savedItems = localStorage.getItem('triGenSavedItems');
+    const items = savedItems ? JSON.parse(savedItems) : [];
+    
+    const newItem = {
+      id: Date.now().toString(),
+      title: `${type} - ${new Date().toLocaleDateString()}`,
+      content: content,
+      type,
+      createdAt: new Date().toISOString()
+    };
+    
+    items.unshift(newItem);
+    localStorage.setItem('triGenSavedItems', JSON.stringify(items));
     toast({ title: "Saved to your library!" });
   };
 

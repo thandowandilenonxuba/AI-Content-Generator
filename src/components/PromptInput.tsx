@@ -18,7 +18,9 @@ const PromptInput = ({ mode, onGenerate, isLoading }: PromptInputProps) => {
 
   const languages = [
     "javascript", "typescript", "python", "java", "cpp", "csharp", 
-    "go", "rust", "php", "ruby", "swift", "kotlin", "html", "css"
+    "go", "rust", "php", "ruby", "swift", "kotlin", "html", "css",
+    "sql", "bash", "powershell", "r", "scala", "dart", "lua", "perl",
+    "haskell", "elixir", "clojure", "fsharp", "objective-c", "matlab"
   ];
 
   const handleSubmit = () => {

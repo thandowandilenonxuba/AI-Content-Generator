@@ -8,41 +8,41 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 40 30% 94%;
+    --background: 0 0% 88%;
     --foreground: 0 0% 10%;
 
-    --card: 40 40% 98%;
+    --card: 0 0% 94%;
     --card-foreground: 0 0% 10%;
 
-    --popover: 40 40% 98%;
+    --popover: 0 0% 94%;
     --popover-foreground: 0 0% 10%;
 
     --primary: 0 0% 10%;
-    --primary-foreground: 40 30% 94%;
+    --primary-foreground: 0 0% 94%;
     
     --primary-glow: 0 0% 30%;
 
-    --secondary: 40 20% 88%;
+    --secondary: 0 0% 82%;
     --secondary-foreground: 0 0% 10%;
 
-    --muted: 40 20% 88%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 0 0% 82%;
+    --muted-foreground: 0 0% 35%;
 
-    --accent: 35 80% 70%;
+    --accent: 0 0% 70%;
     --accent-foreground: 0 0% 10%;
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 40 30% 94%;
+    --destructive-foreground: 0 0% 94%;
 
-    --border: 40 15% 85%;
-    --input: 40 20% 92%;
+    --border: 0 0% 75%;
+    --input: 0 0% 90%;
     --ring: 0 0% 10%;
 
     --radius: 0.75rem;
     
     --gradient-primary: linear-gradient(135deg, hsl(0 0% 10%), hsl(0 0% 30%));
-    --gradient-accent: linear-gradient(135deg, hsl(40 30% 94%), hsl(40 40% 98%));
-    --gradient-subtle: linear-gradient(180deg, hsl(40 35% 96%), hsl(40 30% 94%));
+    --gradient-accent: linear-gradient(135deg, hsl(0 0% 88%), hsl(0 0% 94%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 90%), hsl(0 0% 88%));
     
     --shadow-glow: 0 0 40px hsl(0 0% 0% / 0.1);
     --shadow-elevated: 0 10px 30px -10px hsl(0 0% 0% / 0.15);

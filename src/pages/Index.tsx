@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import GenerationModeSelector from "@/components/GenerationModeSelector";
 import PromptInput from "@/components/PromptInput";
 import OutputDisplay from "@/components/OutputDisplay";
+import SavedItemsDialog from "@/components/SavedItemsDialog";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const Index = () => {
@@ -181,10 +182,16 @@ const Index = () => {
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="text-center space-y-4">
-              <h1 className="text-5xl font-bold text-foreground">
-                TriGen
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              <div className="flex justify-between items-center">
+                <div className="flex-1" />
+                <h1 className="text-5xl font-bold text-foreground">
+                  TriGen
+                </h1>
+                <div className="flex-1 flex justify-end">
+                  <SavedItemsDialog />
+                </div>
+              </div>
+              <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
                 Generate text, code, and images with advanced AI. Upload documents for intelligent processing.
               </p>
             </div>
